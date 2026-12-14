@@ -24,7 +24,16 @@
 
 /* _____________ ここにコードを記入 _____________ */
 
-type KebabCase<S> = any
+type IsUpperCase<C extends string> = C extends Lowercase<C> ? false : true
+
+type KebabCase<S extends string> = KebabCaseRest<Uncapitalize<S>>
+
+type KebabCaseRest<S extends string> = 
+  S extends`${infer H}${infer Rest}`
+    ? IsUpperCase<H> extends true
+      ? `-${Lowercase<H>}${KebabCaseRest<Rest>}`
+      : `${H}${KebabCaseRest<Rest>}`
+    : S
 
 /* _____________ テストケース _____________ */
 import type { Equal, Expect } from '@type-challenges/utils'
