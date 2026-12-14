@@ -27,7 +27,12 @@
 
 /* _____________ ここにコードを記入 _____________ */
 
-type Merge<F, S> = any
+type Merge<F, S> = {
+  [V in keyof F | keyof S]: 
+    V extends keyof S ? S[V] :
+    V extends keyof F ? F[V] :
+    never
+}
 
 /* _____________ テストケース _____________ */
 import type { Equal, Expect } from '@type-challenges/utils'
